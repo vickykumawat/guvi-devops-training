@@ -1,0 +1,1021 @@
+https://distrosea.com/
+
+
+
+Day 1:
+
+Agenda:
+
+1) Introdcution to Unix/Linux
+2) Unix file system structure 
+3) Few basic commands.
+
+
+Unix/Linux - 
+
+-- Unix is created by Denis Ritchie and Ken Thompson AT&T Bells Lab
+
+What is Unix?
+- Unix is a multiuser and multitasking operating system.
+- It was developed at AT&T Bell Labs by Ken Thompson and Dennis Ritchie.
+- It was originally command-line based (CLI); Unix systems later introduced graphical interfaces (GUI).
+
+
+What is Linux?
+- Linux is an open-source, Unix-like operating system.
+- It was created by Linus Torvalds in 1991.
+- Linux uses the Linux kernel.
+- It supports both CLI (Command Line Interface) and GUI (Graphical User Interface).
+- Linux is widely used in servers, cloud computing, supercomputers and DevOps environments.
+
+
+
+Types of Operating System:
+
+
+
+ 
+1) Single user and Single task OS:
+    \Single user - only one user can login
+    Single task - Only one task can be performed at a time
+
+   eg, MS-DOS  (CUI -  command line interface) Not supporting GUI 
+
+2) Single user and multitask OS:
+
+   One user is allowed to login at a time.
+   We can execute multiple tasks simultaneously.
+
+   e.g. Desktop Operating system  like Windows and macOS
+
+3) Multiuser and Multitask OS:
+
+   multiuser - multiple users are allowed to login
+   We can execute multiple tasks simultaneously.
+
+   UNix: Old versions supported only CUI but nowadays provide GUI
+   Linux: GUI + CUI (shell) both supported.
+
+   
+Unix/Linux Distributions (Distros)-
+A distribution is a complete operating system built around a kernel, along with system utilities, software packages and applications.
+
+Commercial / Enterprise Distributions
+
+	-Red Hat Enterprise Linux (RHEL)
+	-SUSE Linux Enterprise Server (SLES)
+	-Oracle Linux
+
+  
+Free / Community Distributions
+	Fedora
+	Ubuntu
+	Debian
+	Linux Mint
+	Rocky Linux
+	AlmaLinux
+	openSUSE
+
+
+Examples of Unix operating systems:
+
+Company			Unix Operating System
+IBM					AIX
+Sun Microsystems	Solaris
+HP					HP-UX
+Apple				macOS (Unix-based)
+
+
+  Unix Architecture: refer image 
+
+   
+  1) Shell:   
+			Shell acts as an interface between the user and the kernel.
+			It accepts commands entered by the user.
+			It interprets the commands and passes the required operations to the operating system.
+			It displays the output to the user.
+			
+Example: cd /home/amit	
+		
+When we execute this command, the shell interprets it and requests the operating system to change the current directory.
+
+Popular shells:
+- Bash (Bourne Again Shell)
+- sh (Bourne Shell)
+- ksh (Korn Shell)
+- csh (C Shell)
+- zsh (Z Shell)
+			
+
+   2) Kernel:  Heart of OS. Core component of Unix/LInux OS
+               It is responsible for executing our commands.
+               It is responsible to interact with hardware component
+               Memory allocation and process management will be taken by Kernel.
+
+  3). User and Root User
+	    
+               $ - non-root user, Normal user 
+               # - root user
+               % - used by csh (c shell)
+			   
+			   
+
+
+Linux File System Structure
+Standard Unix File System: (UFS)
+
+  Linux/Unix file system is having tree structure.
+  Everything starts from the root directory (/).
+  All files, directories and mounted storage devices are organized under /
+  
+Important: Linux directory structure starts with a single root directory (/), unlike Windows, which commonly uses separate drive letters such as C: and D:.
+
+
+  Total 16 main directories are there.
+
+
+ 1) / – Root Directory
+		- It is the topmost directory of the Linux file system.
+		- All other directories and files are located under /.
+
+ 2) /bin - bin means binary. It contains all the binary executables related to Linux commands
+         e.g. touch, ls, mkdir, cd etc...
+
+ 3) /sbin - sbin means system binaries:
+
+           users - 1) Normal users   2) root user    
+
+           -- bin directory contains binary executables related to commands used by normal user.
+           -- sbin directory contains binary executables related related to commands used by 
+              super/root user.
+           
+              disk partitioning.
+              network management.
+              create user/ modify users
+			  setting a network cards   etc....
+             
+  
+ 4) /etc - This directory contains all system configuration files.
+          These configuration files are used by OS.
+
+          /etc/passwd - all user information is present in this file.
+          /etc/group -  all group information is present in thus file.
+          /etc/hosts - ip and dns names are available in this file.
+
+          Only root user is allowed to make changes here.
+ 
+ 5) /tmp - tmp means temporary Files.
+           - Stores temporary files created by applications and users.
+		   - Temporary files may be automatically deleted after reboot or according to system cleanup policies.
+
+      
+ 6) /dev - device drivers
+          
+          -- All device related files will be stored in /dev directory
+          -- By using these files, we can communicate with that device.
+          -- tty - terminal related files, fd -  floppy drive related files
+             hd - hard drive/disk related files  stdin - standard input device files (keyboard)
+             stdout - standard output device files ( terminal/monitor)
+             stderr - standarf error device files (terminal/monitor)
+   
+          root user is owner of these files.
+
+  7) /mnt - mnt mounting 
+
+           50GB -  /dev/sda1
+           16GB -  /dev/sdb1  - Pen drive
+
+           # mkdir my_pendrive_content
+ 
+           # mount /dev/sdb1  /my_pendrive_content
+
+           # cd /my_pendrive_content
+           # ls
+		   
+	     contents of my pendrive
+	
+           # umount 
+
+           - mounting is a process of attaching external storage devices to linux file system.
+           - e.g pendrives or external HDD, SAN etc..
+           - In older OS, mounting was done manually
+           - Nowadays, mounting is performed automatically.
+        
+           - mnt directory contains files which are available just because of manual mounting.
+
+
+    8)/ media - Removable Media
+				- Used as a mount point for removable devices.
+				- Examples: USB drives, CDs and DVDs.
+				- Desktop Linux systems commonly mount removable devices automatically here.
+               
+    9) /opt - opt means optional Software
+
+             Used for installing additional or third-party software packages.
+			 Example: Some applications may be installed under /opt.
+  
+     10) /lib - lib means libraries
+              The libraries which are required by our commands and applications are stored in lib directory. 
+
+     11) /var - var means variable data.
+               If any data which is keep on changing, such type of variable data is placed inside
+               var direct ory. eg. log files.
+			   Examples:
+				- Log files (/var/log)
+				- Cache files
+				- Mail data
+				- Application data
+
+     12) /usr directory:
+
+              This directory contains all user related softwares.
+
+              1st party softwares:  /bin
+              2nd party softwares:  /usr
+              3rd party softwares:  /opt  
+
+          openjdk - provided ubuntu - 2nd party -  /usr
+          oracle jdk 11 - 3rd party - /opt
+
+     13) /home: as linux is multiuser operating system   
+               For every user, there is a seaparate directory created under /home to hold user specific
+               data like videos, downloads, desktop ...
+               
+                /home/john - home directory of user john.
+                /home/alex - home directory of user alex.  
+
+     14) /root: It is home directory of root user.
+
+          Difference between / and /root?
+
+          / - acts as root of unix file system
+          root  - is home directory of root user. root is subdirectory of /
+
+          /home/alex - 3 folders
+          | |  |  |
+          1 2  |  3
+             separator 
+
+
+     15) /proc - proc means process information
+                In linux, multiple processes are running. For every process, there is unique PID
+                For every process, a seaparate directory is created to hold process related information
+                that directory is created under "proc" directory.  
+
+                 # ps -ef 
+     
+      16) /boot - Boot Files
+	  
+			Files which are required to boot the linux OS are stored inside boot directory. 
+		- Contains files required to boot the Linux operating system.
+		- Stores the Linux kernel and initramfs files.
+		- Also contains boot loader-related files.
+		
+	Examples:
+		- vmlinuz – Linux kernel
+		- initramfs – Initial temporary filesystem			
+
+
+
+
+---------------------------------------------------------------------------------------------------
+
+Inode concept 
+
+Inode is a unique number that is assigned by linux itself and it unique for each file and directroty.
+
+inode - Index node - An inode is a data structure that contains metadata about a file and they change when file is access and modified.
+		A file's metadata include several pieces of information such as file typee, size, permisison, owner's name, group owner's name, last access/modification time, ACL settings, link count and pointer to the location where the file's data is actually stored.
+		
+		
+This metadata takes 128 bytes space for each file. The inode does not store the file name in the metadata.
+
+ls -i <filename>
+state <filename>
+df -i
+https://docs.rackspace.com/docs/what-are-inodes-in-linux
+
+----------------------------------------
+
+File types
+By default Unix have only 3 types of files:
+
+1.Regular files ('-')
+2.Directory files ('d')
+3. Special files (Actually, this one has 5 types in it.)
+	Block file('b')
+	Character device file('c')
+	Named pipe file or just a pipe file('p')
+	Symbolic link file('l')
+	Socket file('s')
+
+https://www.bogotobogo.com/Linux/linux_File_Types.php
+
+-------------------------------------------------------
+https://www.youtube.com/watch?v=oJu_RHyy5Kg
+
+Soft  link  and hard link
+
+echo "hello" > myfile.txt
+cat myfile.txt
+
+ln -s source destination
+ln -s myfile.txt my-soft-link 
+
+ls -l
+
+now create the hard link. no need to specify any flag here
+ln myfile.txt my-hard-link
+
+ls -l
+
+for checking the inode number---ls -il 
+
+
+
+
+
+-----------------------------------------------
+Day 2:
+-------
+
+  Basic commands
+  User Management
+  File and directory permissions.
+
+
+  1) whoami - displays current logged in user name
+  2) pwd - It displays current working directory
+  3) ls - to list out all files and directories present in given directory.
+     (similar to dir command in windows)
+
+   man - manual 
+   info - online doumentation
+   
+     # ls  - It displays files and directories of current directory. It doesn't display hidden files
+	     and directories. Displays all files and directories according to alphabetical order of
+             names.
+
+     # ls /var - It displays files and directories of /var directory.
+
+     # ls -a = It displays all files and directories including hidden files and directories.
+
+     # Every directory contains 2 hidden .  .. directories  . - current directory
+                                                            .. - represents parent directory.
+
+     # ls -r :  Displays all files and directories in rever of aplabetical order.
+
+     # ls |more : displays content line by line
+
+     # ls -t : It displays all files based on last modified date and time. Most recent is on the top and old one are at bottom.
+
+     # ls -rt: To display all files based on reverse of last modified date and time. Old files are at top and recent files are at bottom.
+
+     # ls -l: It displays long listing of files. [Please refer image]
+
+      drwxr-xr-x 10 root root   4096 Apr 21 09:41 cache
+      
+   
+     # ls -A : almost all - Displays all files and directories including hidden files and directories
+                            except . and ..
+
+       
+     # ls -f : To disable colors
+
+     # ls -i : To display all files including inode number.
+
+        inode concept:
+        ===============
+
+        We know that data resides on Hard Disk, which is organized of several blocks (sectors)
+        Although these blocks are numbered consecutively, the stored data is never found in 
+        contiguous block. When a file is modified, may be file is expanded, then it is not neccessary
+        that the next block is empty to store new data. Hence in this case the added data is stored
+        in the next free blocks, wherever they may be. Because the blocks of a file are scattered 
+        throughout the disk, its obvious that the addresses of these blocks have to be stored somewhere
+        and not just the starting and ending addresses. These addresses are stored in the form of 
+        linked list in the "Inode", a table maintained for each file individually. Its identification
+        number called as inode.
+
+        Every file and directory has an inode, which contains all information that you could possibly
+        need to know about the file, except its name and contents. 
+                        
+        Each inode contains following attributes:
+ 
+          a) File type
+          b) Number of links
+          c) Owner
+          d) group
+          e) File mode
+          f) Size
+          g) Date and time of last modification
+          h) Date and time of last access
+          etc...
+
+            
+        (similar to File or folder properties of windows)  
+
+      -- touch command is used to create a file.
+
+         # touch test.txt
+
+      -- How to create hidden files and directory. Hidden file and directory starts with '.'(period)  
+
+      -- Lets create a hiddent file.
+ 
+          # touch .data.txt
+
+      -- Lets create a hidden folder.
+
+          # mkdir .myfolder
+
+
+      2) cal command (Calendar)
+
+         # cal  - It displays current month calendar
+         # cal 2020 - Displays total year calendar year range 1..9999
+         # cal 08 2019 - Displays calendar of August 2019
+
+         
+     3) date command: 
+  
+         # date - Display current date and time of server'
+       
+         # date +%D - to display date in mm/dd/yy format
+
+         # date +%T - To display time in hh:mm:ss format
+
+         # date +%d - display day value 
+       
+         # date +%m - display month value
+
+         # date +%y - display year value in yy format
+
+         # date +%Y - display year value in yyyy format
+
+         # date +%H - display hour value ( in 24 hours scale format)
+
+         # date +%M - display minute value
+ 
+         # date +%S - display seconds value
+
+        Q. Display current date in dd/mm/yyyy format
+
+         21/04/2020
+
+         # date +%d/%m/%Y  
+ 
+         myfile21042020.log
+
+         # touch "myfile$(date +%d%m%Y).log"
+
+
+     Absolute path and relative path:
+
+     a) Absolute path:  It starts from '/'
+
+        # cd /home 
+
+     b) relative path: It does not start with '/'. It is relative to current path.
+
+        # cd demo1   
+
+
+    1) creation of directories:
+
+       # mkdir demo1 -  create demo1 under current directory
+
+       # mkdir demo2 demo3 demo4 - create 3 directories under current directory
+
+       # mkdir demo5/demo6/demo7 - To create demo7 directory, demo5 and demo6 directories should be
+				   present.
+
+       # mkdir -p demo1/demo2/demo3 -  All directories in specified path will be created.
+                                       -p means path of directories
+                                       If demo1 and demo2 are not present then they will be created,
+
+       
+
+    2) How to remove directories?
+ 
+       rmdir command - It is used to delete/remove empty directories.
+
+       # rmdir dir1  --  dir1 directory will be deleted if and only if it is empty.
+                         If it is not empty then we will get an error. 
+    
+       # rmdir dir1 dir2 dir2   -- To remove multiple empty directories.
+
+       Note: rmdir command will work only for empty directories. If the directory is not empty 
+             then we will get error. We can't use rmdir for files. So not useful command.
+
+       
+       -- If directory is not empty then to remove that directory we should use "rm" command.
+          All internal content will also be removed. rm command can be used for both files and
+          directories. Hence rm command is recommended to use than rmdir.
+
+       Note: Whenever we are using rm command for directories, we should use -r  or -R option.
+             Here case is not important.
+
+       # rm -r dir1   OR    # rm -R dir1
+
+       # rm -i    i - Interactive mode
+ 
+       # rm -v    v - verbose
+
+       # rm -f    f - force removal
+
+   
+       /etc/passwd:
+
+        UserName:Encrypted_Password:UID:GID:GECOS:User_Home_Dir:Login_Shell 
+
+        su - switch user
+        sudo runs a single command with root priviledge
+        
+        rw-  r--  r-- 1 perter dbadmins 0 Apr 23 10:04 backup.sh
+
+        u     g    o
+
+
+        u - rwx            7     
+        g - r-x            5
+        o - r--            4
+
+         4 - read
+         2 - write
+         1 - execute
+
+
+        umask 002
+
+        files = 666 - 002
+              = 664   (u=rw, g=rw, o=r)
+
+        folder = 777 - 002
+               = 775   (u = rwx, g=rwx, o=rx)
+
+         1) Use cases why we need custom umask value? Find our standard values for umask.
+         2) Find out files in which I can set umask value permanently?
+
+
+                         
+	---------------------------------------------
+	head, tail,more, less
+	https://www.youtube.com/watch?v=lanbYECFFOM
+	
+    Tail command - It list last 10 lines of a file by default
+	tail filename
+	
+	-n 5 last five lline
+	-c 5 last 5 charter
+	
+    	
+
+	head comnad - List fist 10 line of  a file by defualt
+	head  -n 5 learn_head or head -5 learn_head
+	
+	-n 5 first five line
+	-c 5 first five charcter
+	
+
+	VIEW RECENT CONTENT at real time use the -f command (log file upadtion if want to see)
+	
+	tail -f learn_head
+	
+	How can you view all the contents of file e
+	xcept the last 5 charcter--> head -c -5 filename
+	view all the lines of the files starting 	from the 5th line
+	
+  
+              
+    man(manual) tail  
+
+
+---------------------------------------------------
+
+find - Find command search for files in a directory
+
+find [option] [path..] [expression]
+
+Example
+find /path/  -name <file_name>
+
+Q. how to search file based on theie size ?
+ find /path/ -size 50M
+ 
+ M for MB, K for KB, G for GB, c for bytes
+ 
+  find . -size 50M
+  
+Q. how to find only file or only directory in a given path
+  find /path/ -type f
+  
+  f for file
+  d for directory
+  l for symnolic link
+  b for block device
+  s for socket
+  
+Q how to search  FILE based on it's name?
+  find /path/ -name <file_name>
+
+Q.  How to ignore upper and lower case in file name while searching files?
+   find /path/ -iname <file_name>
+   
+Q. How to search files for a given user only?
+   find /path/ -user root
+   
+Q. how to search file based on the inode no ?
+	find /path/ -inum <inode no of file>
+
+Q. How to search a file based on the no. of links?
+   find /path/ -links 3<no_of_links>
+
+Q. How to search all the files which start with letter a ?
+   find /path/ -iname a*
+
+Q. How to search all the files which are modified/created after last.txt file ?
+	find /path/ -newer last.txt
+	
+Q. How to search all the empty files in a givne directory ?
+   find /path/ -empty  
+
+Q. How to search all the empty files in a given direcyroty and at the same time delete them?
+   find /path/ -empty -exec rm {} \;
+   
+Q. how to search all the files whoes size are between 1-50 MB
+    find /path/ -size +1M -size -50M
+
+Q. How to search 15 days old files ?
+   find /path/ -mtime 15
+   
+   mtime (modified time)
+   
+ -----------  -------------------------------
+https://www.youtube.com/watch?v=sUIoV48rxVE  
+  Vim Editor 
+   
+   i- to start insert mode
+   ESC- to exit insert mode
+   :wq - save and exit
+   :q! - Quit without save
+   
+   Operation
+   Shift+G : come to last line
+   gg : jump to top of the file
+   
+   for search word --top to bottom
+   /word 
+   press 'n' for next occurance of the searched word
+
+   ?word --> to search the word in reverse direction (bottom to top)
+   
+   if want to search any word which is on the cursor 
+   
+   *(asterisk) - to search the word in forword direction
+   #(hash) - to search the word in reverse direction
+   
+   Replacement
+   
+   :%s/word1/word2/g - to globally replace the word1 from word2 
+   
+   u --> to undo the last change made
+   
+   Ctrl+r-->to redo the changes
+   
+   o--> start editing the next line .where your current cursor is.
+   Shift+o --> to start editing on the line above the cursor
+   
+   ---
+   Shift + i --> to start editing from the start of the line
+   shift + A --> to start editing from the end of the line
+   
+   ------
+   x(small) --> to delete a character where cursor is present
+   r(small) --> to replace a single charcter
+   
+   -------
+   dd(twice d)- to delete a line
+   
+   :e! --> to undo all the changes
+
+  If you want to delete the multiple line from the cursor then ..first write that many lines and press dd. 
+
+  When you press dd then it doesn't mean  delete ...generally it means cut, we can paste it anywhere using below
+ 
+  p --> to paste the cut/copied text
+  generally it will paste the down of the curosr, but if you want to paste it down then press shift + p
+
+  ----------
+   shift + v(victor)--> to select whole line or if you want to select few word then just press v	
+    
+   y (small) -- to copy the selected text (yank means copy)
+   
+---------------------------------------------
+set line number in our file
+ :set nu --> to print the line numbers in file
+ :set nonu --> to remove the line no 
+----------
+
+:syntax on/off
+to turn on/off the color coding
+-------------------------
+
+Directly jump to a Given line
+ :lineNumber   
+
+---------------------------------
+working with multiple file
+
+vim -o file1 file2 ---> to read multiple files at once
+
+ctrl+ww(twince) --> to change the file selected
+
+---------------------------
+Compare two files
+
+=======================================================================
+
+Backing up files 
+ 
+gzip filename.txt --> for compressing the file
+gunzip filename.txt --> for decompresing the file
+
+gzip only used with files 
+
+tar command > tape archive command
+
+#Creating a tar archive
+
+tar -cvf archive_name.tar file1.txt file2.txt
+
+c= compress v=verbose f=filename
+
+#Compressing the tar archive with gzip 
+tar -czvf archive_name.tar file1.txt file2.txt
+
+
+#decrompressing a tar.gz archive
+tar -xzvf archive_name.tar.gz
+
+x=decompress, extract
+
+
+#decompressing a tar.bz2 archive
+tar -xjvf archive_name.bz2
+
+
+# compressing multiple files
+  zip archive_name.zip file1.txt file2.txt 
+
+# decompress a zip archive 
+  unzip archive_name.zip
+  
+TO check files inside the zip
+ tar -tzvf backup.tar.gz
+
+# to read the zip file you can use the cat command
+  zcat file1.zip
+  
+# to check the files in zip folder
+ zipinfo files.zip or
+ unzip -l files.zip 
+  
+==================================
+
+
+
+
+      
+========================
+awk manipulate file and scan th
+awk '{print $2,$NF}' filename
+awk '{print NR}'
+              
+$0 means print whole data.
+
+====================
+tr command is use to translte the charatcdr like
+
+Translate smallcase to capital
+cat filname | tr '[a-z]' '[A-Z]'
+
+@ delete specified charcter using -d option
+
+$echo "welcom to Geeksfor Geeks" | tr -d 'w'
+  
+@ squeeze repetition of character using -s option
+ $echo "Welcome to GeeksforGeeks" | tr -s 'e'
+
+========
+CUT -  Cut command slice the  line and extract the text
+
+cut -c1 filename
+
+c1 --> first character
+
+================
+more and pg command --> to view the contents fully without scrolling or viwe page wise
+
+more <filename>
+more -n <filename>
+
+pg filename
+
+=======================
+
+Paste and Join command
+
+
+paste file1 file2  --> concate the content of file coulum by coulumn 
+Eg. if you want to compare two file  by column then we use this command
+
+join file1 file2 ---> its to join the field of file by field and remove the redundant value. its similar to database join
+
+
+===================
+Package management-
+
+          It’s all about package Installing, upgrading, deleting, view package info, Packages config
+         Manage software using yum/dnf and rpm for your Red hat-based Linux system like CentOS
+         APT for Debian based, ubuntu, kali linux etc.
+
+
+
+Yum
+
+how to install and remove a package
+
+# yum  install nginx -y
+# yum remove nginx
+
+
+How to upgrade or update a package
+ # yum upgrade package
+ # yum update  package
+
+Q. what is difference between yum update & upgrade ?
+  upgrade : will delete the old packages
+  update : keep the old packages, we can rollback.
+  
+** you can see all the option using
+ #yum -option
+
+** to check the available updates for packages
+ #yum check-update
+
+
+** To see the past work done related to packages, which will show you the activity with date and time
+  # yum history
+  
+** We can simply undo or redo any action using
+  # yum history undo/redo <id>
+  
+RPM - Red hat package management
+-using RPM, you can install, uninstall, and query individual software packages
+-Issue: It cannot manage dependency resolution like yum
+- RPM maintains a database of installed packages, which enable powerful and fast queries.
+
+- to install, upgrade or delete an .rpm pakcages using rpm
+ 
+ # rpm -i pakcge-file (i-install)
+ # rpm -U pakcage-file (U=upgrade)
+  
+ # rpm -ivh package-file
+ # rpm -evh package-file (e=erase package)
+ (v-verbose, h for hash to show progress)
+ 
+ 
+- To query all the installed packages
+  #rpm -qa
+
+- more info about the packages
+  #rpm -qi <package_name>
+
+- Info about config files for a package
+  #rpm -qc <package_name> 
+
+DNF - Dandified Yum
+
+From redhat/CentOs 8
+
+ sudo dnf list available
+ sudo dnf list installed
+
+ sudo dnf update/upgrade
+ sudo dnf install  package name
+ sudo dnf remove package name
+
+ sudo dnf info package name
+ sudo dnf search package 
+ 
+APT - advanced packaging tool
+ For ubuntu
+ 
+  apt install package_name
+  apt remove package_name
+  
+  apt autoremove (to remove the dependencies)
+  
+  apt update (to update the repo)
+  apt-cache search aapche
+ 
+===========================================
+Cron Job - A Cron job is a scheduled task that allows you to run scripts or commands at specified intervals.
+
+Why use Cron jobs ?
+- Cron job automate repetitive tasks, ensuring they run at schduled times without manual intervention.
+- Ex. Backing up files, Running system maintenance, or sending email reports.
+
+How Does Cron work?
+- Cron uses a daemon (a background process) called cron to execute scheduled tasks.
+- The configuration for these tasks is stored in a file  called a crontab.
+-Name of the service is : crond
+
+Managing Crontab entries.
+
+- Command to edit crontab: crontab -e
+- How to view your current cron jobs : crontab -l
+- Deleting cron jobs with crontab -r (Warning: It will remove all the jobs)
+
+Basic Format of a Cron job
+
+ - * * * * * /usr/bin/python3 /path/to/task.py
+
+Explantion of the Syntax:
+  minute hour day(month) month day(week) command
+
+Google ---> Crontab guru or crontab generator  
+
+
+
+Example: 		
+
+- 0 0 * * * (12 midnight daily)
+- 30 8 1 * * (1st of every month, 8.30 AM)
+- */15 * * * * (Every 15th minute)
+- 15 14 * * 1-5 (2:15 PM Monday to Friday)
+- 15 14 * * MON-FRI
+- 0 20 10,20,30 2 * 
+
+Special string in Cron
+
+- Using @reboot, @daily, @hourly etc: for easy schduling.
+- Example :Running a script at reboot
+   @reboot /path/to/script.sh
+   
+== Redirect Output of task
+
+* * * * * /bin/ls /some/directory> /tmp/listing.txt 2>&1
+
+== Environment variable in Cron
+
+- Setting specific environment variables for a cron job.
+
+# Set PATH in crontab
+PATH=/usr/lcoal/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+#Cron job entries below
+* * * * * /path/to/script.sh
+
+==Common issue and troubleshooting Tips
+
+- Check log under /var/log/cron
+
+=========================================
+
+curl --curl is command-line tool that helps transfer the data from the server to the client and vice-versa
+
+
+
+
+
+  
+    
+   
+   
+
+   
+
+
+
+
+
+
+
+
+   
+   
+
+
+
+
+
+
+
+
+
+
+ 
+
+    
